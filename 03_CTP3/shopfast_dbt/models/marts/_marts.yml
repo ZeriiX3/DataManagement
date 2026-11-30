@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "One row per order with gross, refunded and net revenue. Source of the Sales dashboard and the Finance report."
+    meta:
+      owner: "Sara Martin (Head of Sales)"
+      steward: "Karim Benali (Analytics Engineer)"
+      domain: sales
+      tier: gold
+    columns:
+      - name: order_id
+        description: "Technical identifier of the order."
+        data_tests: [unique, not_null]
+      - name: customer_id
+        description: "Customer who placed the order. Foreign key to dim_customers.customer_id."
+      - name: order_date
+        description: "Date the order was placed, parsed to an ISO date."
+      - name: status
+        description: "Order lifecycle status (pending, shipped, delivered, cancelled, returned)."
+      - name: channel
+        description: "Sales channel where the order was placed (web, mobile app or marketplace)."
+      - name: shipping_country
+        description: "ISO-2 country code of the shipping address."
+      - name: gross_revenue_eur
+        description: "Total amount paid by the customer for the order, VAT and shipping included, before refunds."
+      - name: refunded_eur
+        description: "Total amount refunded to the customer for this order, in EUR."
+      - name: net_revenue_eur
+        description: "{{ doc('net_revenue') }}"
+
+  - name: dim_customers
+    description: "One row per customer with lifetime order metrics (order count, last order date, lifetime net revenue), used for segmentation and the churn-prediction model."
+    meta:
+      owner: "Sara Martin (Head of Sales)"
+      steward: "Karim Benali (Analytics Engineer)"
+      domain: customer
+      tier: gold
+    columns:
+      - name: customer_id
+        description: "Technical identifier of the customer account."
+      - name: first_name
+        description: "Customer's first name, trimmed and converted to proper case."
+        tags: ['pii']
+        meta: {classification: confidential}
+      - name: last_name
+        description: "Customer's last name, trimmed and converted to proper case."
+        tags: ['pii']
+        meta: {classification: confidential}
+      - name: email
+        description: "Login email, trimmed and lower-cased."
+        tags: ['pii']
+        meta: {classification: confidential}
+      - name: country_code
+        description: "Customer's country, normalised to an ISO-2 code."
+      - name: loyalty_tier
+        description: "Customer's loyalty program tier (bronze, silver, gold, platinum)."
+      - name: signup_date
+        description: "Date the customer created their account, parsed to an ISO date."
+      - name: has_marketing_consent
+        description: "True if the customer opted in to marketing communications."
+      - name: lifetime_orders
+        description: "Total number of orders ever placed by the customer."
+      - name: last_order_date
+        description: "Date of the customer's most recent order. Null if the customer never ordered."
+      - name: lifetime_net_revenue_eur
+        description: "Sum of net_revenue_eur across all of the customer's orders."
