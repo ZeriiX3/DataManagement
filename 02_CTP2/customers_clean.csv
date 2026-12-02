@@ -421,7 +421,6 @@ customer_id,first_name,last_name,email,phone,birth_date,address,city,postal_code
 10420,Émile,Blin,emile.blinhotmail.com,+33633051728,1951-11-22,"1, rue Noël Klein",Gomes,18752,FR,2024-05-06,false,gold,False
 10421,Suzanne,Carlier,suzanne.carlier@proton.me,+33672233060,1990-01-06,"44, rue Dufour",Nicolas-sur-Meyer,94434,FR,2023-10-04,false,silver,False
 10422,Nancy,Klingelhöfer,nancy.klingelhofer@hotmail.com,+49631279757,1952-07-11,Hettnerstraße 69/62,Meißen,88914,DE,2025-04-01,false,platinum,False
-10423,Camille,Rousseau,camille.rousseau@orange.fr,+33612489327,1991-03-08,14 rue Paul Bert,Lyon,69003,FR,2022-05-17,true,gold,True
 10424,Lázaro,Pujol,lazaro.pujol@gmail.com,+34688608680,1965-08-27,Paseo de Gervasio Martí 65,Soria,41901,ES,2022-05-19,false,platinum,False
 10425,Romain,Delfosse,romain.delfosse@orange.fr,+32626490827,1953-06-23,6855 Guy Wells,Port Augustinshire,52565,BE,2023-08-03,false,bronze,False
 10426,Hermann-Josef,Gierschner,hermann-josef.gierschner@yahoo.fr,+49698266570,1968-06-10,Jutta-Beer-Platz 749,Oschatz,48449,DE,2022-01-04,true,silver,False
@@ -1231,4 +1230,3 @@ customer_id,first_name,last_name,email,phone,birth_date,address,city,postal_code
 11230,Céline,Gautier,celine.gautier@proton.me,+33690413797,1954-05-28,"865, avenue Sylvie Gilles",Dufour-sur-Ribeiro,01505,FR,2025-12-03,true,silver,True
 11231,Alexandria,Pineau,alexandria.pineau@orange.fr,+33679627570,2004-08-21,"763, chemin Vallet",Munoznec,24814,FR,2025-01-10,false,platinum,True
 11232,Guy,Rémy,guy.remy@hotmail.com,+33613753582,1992-10-29,"61, rue Rémy Lacroix",Jacquot,30455,FR,2025-01-24,true,platinum,True
-11233,Camille,Rousseau,camille.rousseau@orange.fr,+33612489327,1991-03-08,14 rue Paul Bert,Lyon,69003,FR,2025-06-20,true,gold,True
